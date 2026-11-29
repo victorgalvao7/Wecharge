@@ -1,0 +1,214 @@
+/* =========================================================
+   WeCharge — refino visual
+   Superfícies planas, sem brilhos nem degradês, cantos mais
+   discretos e tipografia mais sóbria. Carregado por último
+   para sobrepor os estilos base.
+   ========================================================= */
+
+:root {
+    --cor-fundo: #0d1117;
+    --cor-superficie: #151b23;
+    --cor-superficie-suave: #1a212b;
+    --cor-borda: #283243;
+    --cor-primaria: #f0532d;
+    --cor-primaria-forte: #f0532d;
+    --cor-primaria-clara: rgba(240, 83, 45, 0.14);
+    --raio: 10px;
+    --raio-menor: 7px;
+    --sombra-suave: none;
+    --sombra-card: none;
+    --fonte-corpo: Manrope, "Segoe UI", system-ui, -apple-system, sans-serif;
+    --fonte-destaque: Manrope, "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+body {
+    background: var(--cor-fundo);
+}
+
+/* Cabeçalho */
+.cabecalho {
+    background: var(--cor-fundo);
+    box-shadow: none;
+    backdrop-filter: none;
+    border-bottom: 1px solid var(--cor-borda);
+}
+
+.logo::before {
+    content: "";
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    box-shadow: none;
+    background: var(--cor-primaria) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M13 2 4 14h6l-1 8 9-12h-6z'/%3E%3C/svg%3E") center / 17px no-repeat;
+}
+
+/* Remove o "cartão dentro de cartão" e as luzes decorativas */
+.conteudo .container > section {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    border-radius: 0;
+}
+
+.conteudo .container > section::before,
+.hero::after {
+    display: none;
+}
+
+.conteudo .container > section h1 {
+    font-size: clamp(1.7rem, 3.2vw, 2.3rem);
+    letter-spacing: -0.02em;
+    font-weight: 700;
+}
+
+.eyebrow {
+    text-transform: none;
+    letter-spacing: 0;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--cor-texto-suave);
+}
+
+/* Botões: cor sólida, sem brilho */
+.btn-primary,
+.botao-login,
+.formulario-contato button,
+.btn-ioi-chat {
+    background: var(--cor-primaria);
+    box-shadow: none;
+    border-radius: 8px;
+    filter: none;
+}
+
+.btn-primary:hover:not(:disabled),
+.botao-login:hover,
+.formulario-contato button:hover,
+.btn-ioi-chat:hover {
+    background: #d9461f;
+    box-shadow: none;
+    transform: none;
+    filter: none;
+}
+
+.botao-login-secundario {
+    background: transparent;
+    border: 1px solid var(--cor-borda);
+    color: var(--cor-texto);
+}
+
+.botao-login-secundario:hover {
+    background: var(--cor-superficie-suave);
+}
+
+.btn {
+    box-shadow: none;
+}
+
+/* Campos de formulário */
+.campo-icone {
+    display: none;
+}
+
+.campo-com-icone input {
+    padding-left: 14px;
+}
+
+.campo-com-icone input:focus,
+.formulario-contato input:focus,
+.formulario-contato textarea:focus,
+.busca-endereco input:focus,
+#token-input:focus,
+.suporte-chat-form input:focus,
+.ioi-chat-form input:focus {
+    box-shadow: none;
+    border-color: var(--cor-primaria);
+    outline: 2px solid rgba(240, 83, 45, 0.35);
+    outline-offset: 1px;
+}
+
+/* Cartões e superfícies */
+.cartao-login,
+.cartao,
+.charger-card,
+.charger-card:hover,
+.charging-panel,
+.invoice,
+.tabela-carregadores {
+    background: var(--cor-superficie);
+    border: 1px solid var(--cor-borda);
+    border-radius: 10px;
+    box-shadow: none;
+}
+
+.cartao-login {
+    max-width: 380px;
+}
+
+.charger-card:hover {
+    border-color: #3a475c;
+}
+
+.cartao-login-divisor span,
+.tabela-carregadores th,
+.ring-label {
+    text-transform: none;
+    letter-spacing: 0;
+}
+
+.barra-progresso,
+.barra-progresso-preenchida {
+    box-shadow: none;
+}
+
+.barra-progresso-preenchida {
+    background: var(--cor-primaria);
+}
+
+/* Chats */
+.ioi-chat-painel,
+.suporte-chat-painel {
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.suporte-chat-cabecalho {
+    background: var(--cor-superficie-suave);
+}
+
+.suporte-chat-cabecalho-icone {
+    background: var(--cor-primaria);
+    box-shadow: none;
+    border-radius: 8px;
+    font-weight: 700;
+}
+
+.suporte-chat-bolha-usuario,
+.ioi-chat-bolha-usuario {
+    background: var(--cor-primaria);
+}
+
+/* Marcador de destaque do WeChat no mapa (antes era um emoji) */
+.marcador-destaque-wechat span {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--cor-primaria);
+    border: 3px solid #fff;
+    filter: none;
+    font-size: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+.cartao-login {
+    max-width: 420px;
+}
+
+.cartao-login h1 {
+    font-size: 1.6rem;
+}
